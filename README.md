@@ -2,10 +2,6 @@
 
 A small accumulator-based CPU design implemented in Verilog. The repository contains the datapath, ALU, instruction/control logic, ROM, arithmetic building blocks, multiplexers, counters, decoders, and simulation testbenches.
 
-![CPU architecture](docs/cpu-architecture.svg)
-
-*This is a high-level architecture illustration. Confirm instruction encodings and cycle timing against the RTL and testbench before treating it as a formal specification.*
-
 ## Architecture
 
 The top-level `CPU` module connects an 8-bit accumulator, data register and instruction register; a 4-bit program counter and address register; a 16 × 8 ROM; an 8-bit ALU; and a timing-driven control unit. The control unit combines a counter with a 4-to-16 decoder to produce timing signals.
