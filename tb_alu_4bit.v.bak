@@ -1,0 +1,73 @@
+module tb_ALU;
+
+reg [3:0] op_code;
+reg [3:0] a,b;
+
+wire [3:0] result;
+wire cout;
+
+Fourbit_ALU uut(result, cout, op_code, a, b);
+
+initial
+begin
+
+a = 4'b1010;
+b = 4'b0001;
+
+
+
+
+// A + B
+op_code = 4'b0001;
+#10;
+
+// A + B + 1
+op_code = 4'b0011;
+#10;
+
+// A + B'
+op_code = 4'b0101;
+#10;
+
+// A + B' + 1
+op_code = 4'b0111;
+#10;
+
+// A + 0000 = A
+op_code = 4'b1001;
+#10;
+
+// A + 0000 + 1 = A + 1
+op_code = 4'b1011;
+#10;
+
+// A + 1111 = A - 1
+op_code = 4'b1101;
+#10;
+
+// A + 1111 + 1 = A
+op_code = 4'b1111;
+#10;
+
+
+
+
+// AND
+op_code = 4'b0000;
+#10;
+
+// OR
+op_code = 4'b0010;
+#10;
+
+// XOR
+op_code = 4'b0100;
+#10;
+
+// NOT A
+op_code = 4'b0110;
+#10;
+
+end
+
+endmodule
